@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Bin Tanrının Arısı</title>
+<meta name="claude:search" content="Bin Tanrının Arısı, antik Anadolu tanrılarını anlatan Türkçe bir hikâye ve bulmaca oyunu. Oyuncu küçük bir arıyı telefonda yuvarlak kumandayla, bilgisayarda fare ya da tuşlarla uçurur, dostu Telipinu için başak arar ve her bölümde bir Hitit, Hurri ya da Frig mitini çözer. Her giriş hikâyenin başka bir bölümünden başlar. Kil kabartma görünümlü sahneler, altyazılar ve eski çalgı sesleri vardır.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Fira+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff6e2;--night:#17100c;--gold:#ffd566}
+*{box-sizing:border-box;margin:0;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;background:var(--night);color:var(--ink);font:500 17px/1.4 "Fira Sans",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2{font-family:Cardo,Georgia,serif;font-weight:700;line-height:1.02;text-wrap:balance}
+.go{background:var(--gold);color:#2b1606;padding:13px 26px;border-radius:4px;font-weight:600;font-size:18px;box-shadow:0 4px 0 #a5640c}.go:active{transform:translateY(3px);box-shadow:0 1px 0 #a5640c}
+.lnk{padding:10px 16px;text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="cv" role="img" aria-label="Oyun sahnesi. Arı, dokunduğun ya da ok tuşlarıyla gösterdiğin yere uçar."></canvas>
+<style>
+#note{position:fixed;inset:0;z-index:4;background:#3b2114f2;color:#ffeccb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;overflow:auto}#note h2{font-size:clamp(32px,8vw,48px)}#note p{max-width:33em;line-height:1.5}#note .go{margin-top:10px}
+@media(max-height:430px){#note{justify-content:flex-start;gap:8px}#note h2{font-size:28px}}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;padding:24px max(6vw,20px);pointer-events:none;color:#ffeccb}#title>*{pointer-events:auto}
+#title h1{font-size:clamp(46px,8.4vh,92px);max-width:6.4em}#title p{max-width:23em}
+@media(orientation:portrait){#title{align-items:center;text-align:center;justify-content:space-between;padding-top:max(26px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}#title h1{font-size:clamp(40px,12vw,64px)}}
+@media(orientation:landscape) and (max-height:480px){#title{gap:6px}#title h1{font-size:44px}#title p{font-size:15px}}
+</style>
+<section id="note"><h2>Bu hikâye bir esinlenmedir</h2><p>Oyundaki tanrılar ve olaylar Hatti, Hitit, Hurri ve Frig yazıtlarından esinlenmiştir. Tarihî gerçeği ya da yazıtların aslını yansıtmaz.</p><p>Yazıtların birçok bölümü kırık ya da kayıptır. Bu eksik yerler hayal gücüyle tamamlanmış, birbirinden ayrı mitler değiştirilerek tek bir hikâyede birleştirilmiştir.</p><button class="go" id="nok">Devam et</button></section>
+<main id="title" hidden><h1>Bin Tanrının Arısı</h1><div><p>Küçük bir arı, kaybolan dostu ve unutulmuş tanrılar. Her gelişinde hikâye başka bir yerden başlar.</p><div style="margin-top:16px"><button class="go" id="start">Hikâyeye gir</button> <button class="lnk" id="begin">İlk bölümden başla</button></div></div></main>
+<style>
+#hud{position:fixed;inset:0 0 auto 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:start;padding:max(8px,env(safe-area-inset-top)) 8px 0;pointer-events:none}#hud button{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:#17100ccc;display:grid;place-items:center}#hud svg{width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#mid{justify-self:center;display:grid;gap:6px;justify-items:center;max-width:560px}#goal{background:#17100cd9;padding:8px 14px;border-radius:4px;font-size:16px;line-height:1.3;text-align:center;text-wrap:balance}
+#bar{background:#17100cd9;padding:6px 12px 9px;border-radius:4px;font-size:14px;width:210px}#bar i{display:block;height:8px;background:#5b3a24;margin-top:4px;border-radius:4px;overflow:hidden}#barf{display:block;height:100%;background:#ef7d3c}
+#rt{display:grid;gap:8px}
+#sub{position:fixed;left:0;right:0;bottom:0;background:#17100cf0;padding:14px 18px max(14px,env(safe-area-inset-bottom));display:grid;gap:4px;justify-items:center;cursor:pointer}#subt{font-size:clamp(17px,2.5vh,23px);line-height:1.36;max-width:36em;text-align:center;text-wrap:balance}#cont{color:var(--gold);font-size:14px}
+@keyframes rd{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes ap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}#subt{animation:ap .6s ease-out}#cont{display:block;width:min(220px,50vw);height:3px;background:var(--gold);border-radius:2px;transform-origin:left;font-size:0;margin-top:6px}
+#joy{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));width:124px;height:124px;margin-left:-62px;border-radius:50%;background:#17100c8c;border:3px solid #ffd56699;touch-action:none;z-index:1}#knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--gold);box-shadow:0 3px 0 #a5640c;pointer-events:none}
+#act{position:fixed;left:calc(50% + 84px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 25px);width:74px;height:74px;border-radius:50%;background:#17100c8c;border:3px solid #ffd56666;color:#ffd56699;font-size:15px;touch-action:none;z-index:1}#act.hot{background:var(--gold);color:#2b1606;border-color:#fff0a8}
+.pad #sub.toast{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 136px);background:#17100cd9;margin:0 14px;border-radius:4px;padding:9px 14px}.pad #solve{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 45px);left:10px;right:auto;max-width:88px;line-height:1.2}
+@media(orientation:landscape) and (max-height:520px){#joy{left:92px;width:112px;height:112px;margin-left:-62px}#act{left:auto;right:34px}.pad #sub.toast{bottom:8px;left:170px;right:130px;margin:0}.pad #solve{left:auto;right:120px}}
+#skip,#solve{position:fixed;right:10px;background:#17100ce6;padding:8px 14px;border-radius:4px;font-size:15px}#skip{top:max(8px,env(safe-area-inset-top));right:60px;z-index:2}#solve{bottom:130px;color:var(--gold)}
+</style>
+<div id="hud" hidden><button id="mb" aria-label="Bölümler"><svg viewBox="0 0 24 24"><path d="M12 2l5 3v6l-5 3-5-3V5zM7 11l-5 3v5l5 3 5-3v-5M17 11l5 3v5l-5 3-5-3"/></svg></button><div id="mid"><div id="goal" hidden aria-live="polite"></div><div id="bar" hidden><span id="barl"></span><i><b id="barf"></b></i></div></div><div id="rt"><button id="snd" aria-label="Sesi kapat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.500 8.500 0 010 12"/><path id="sx" style="display:none;stroke:#ef7d3c;stroke-width:3" d="M3 3l18 18"/></svg></button><button id="hint" hidden aria-label="İpucu"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900c.8.7 1 1.300 1 2.100h5c0-.8.2-1.400 1-2.100A6 6 0 0012 3z"/></svg></button></div></div>
+<div id="sub" hidden><p id="subt" aria-live="polite"></p><span id="cont" aria-hidden="true"></span></div>
+<div id="joy" hidden role="application" aria-label="Arıyı yönlendiren yuvarlak kumanda"><div id="knob"></div></div><button id="act" hidden>Dokun</button>
+<button id="skip" hidden>Anıyı geç</button><button id="solve" hidden>Bu bulmacayı geç</button>
+<style>
+#card{position:fixed;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:20px 5vw 20px 52vw}#card h1{font-size:clamp(40px,10vh,88px)}#cg{font-size:clamp(24px,5vh,42px)}#cn{font:italic 400 clamp(20px,4vh,32px)/1.2 Cardo,Georgia,serif}#card .go{margin-top:16px}
+@media(orientation:portrait){#card{padding:52vh 22px max(18px,env(safe-area-inset-bottom));justify-content:flex-start;align-items:center;text-align:center}#card h1{font-size:clamp(36px,11.5vw,60px)}}
+#menu,#end{position:fixed;inset:0;overflow:auto;padding:max(18px,env(safe-area-inset-top)) max(16px,4vw) 30px}#menu{background:#2a170df7;z-index:3}#menu header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}#menu h2{font-size:34px}
+#cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin:16px 0}.cell{text-align:left;padding:13px;background:#5b331c;border-radius:4px;display:grid;gap:3px;align-content:start;min-height:88px}.cell strong{font:700 20px/1.12 Cardo,Georgia,serif}.cell span{font-size:14px;color:#f0cfa2}.cell.ok{background:#c47f1d;color:#1f0f04}.cell.ok span{color:#3d2008}.cell.now{outline:3px solid var(--gold)}.cell:disabled{opacity:.62;cursor:default}
+#end{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;gap:12px;color:#fff3cf}#end h1{font-size:44px}#end p{max-width:30em}
+</style>
+<section id="card" hidden><p id="cw"></p><h1 id="cb"></h1><h2 id="cg"></h2><p id="cn"></p><p id="cd"></p><button class="go" id="cgo">Başla</button></section>
+<section id="menu" hidden aria-label="Bölümler"><header><h2>Petek</h2><button class="go" id="mx">Kapat</button></header><p id="prog"></p><div id="cells"></div><button class="lnk" id="mr">Her şeyi sil ve ilk bölümden başla</button></section>
+<section id="end" hidden><h1>Bin tanrı eğildi</h1><p>Mitlerden gelen: tanrılar ve ana olaylar. Bu oyun için yazılan: arı ile Telipinu’nun dostluğu, yedi başak, bulmacalar ve hikâyelerin birbirine bağlanması.</p><div><button class="go" id="again">Yeniden oyna</button> <button class="lnk" id="emenu">Bölümler</button></div></section>
+<script src="art.js"></script><script src="engine.js"></script><script src="story.js"></script><script src="main.js"></script>
+</body></html>
